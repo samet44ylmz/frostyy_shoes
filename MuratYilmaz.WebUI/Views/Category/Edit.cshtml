@@ -1,0 +1,68 @@
+﻿@model MuratYilmaz.Application.Features.Categories.UpdateCategory.UpdateCategoryCommand
+
+@{
+    ViewData["Title"] = "Kategori Düzenle";
+}
+
+<div class="container-fluid p-0">
+    <div class="d-flex justify-content-between align-items-center mb-4 bg-white p-3 shadow-sm rounded">
+        <h4 class="m-0 text-dark fw-bold">
+            <i class="bi bi-pencil-square text-warning me-2"></i> Kategori Bilgilerini Güncelle
+        </h4>
+        <a asp-action="Index" class="btn btn-outline-secondary px-4">
+            <i class="bi bi-arrow-left me-2"></i> Listeye Dön
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-12 col-lg-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3 border-bottom">
+                    <h6 class="m-0 fw-bold text-secondary">Düzenleme Formu</h6>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Edit" method="post">
+                        @* Güncelleme işlemi için Id bilgisini gizli (hidden) olarak tutmak zorunludur *@
+                        <input type="hidden" asp-for="Id" />
+
+                        @* TS.Result üzerinden gelen "Kategori adı kullanılmış" gibi hataları burada gösterir *@
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger shadow-sm border-0" role="alert"></div>
+
+                        <div class="mb-4">
+                            <label asp-for="Name" class="form-label fw-semibold text-muted">Kategori Adı</label>
+                            <input asp-for="Name" class="form-control form-control-lg border-2 shadow-none"
+                                   placeholder="Kategori ismini güncelleyin..." autocomplete="off" />
+                            <span asp-validation-for="Name" class="text-danger small mt-1"></span>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end border-top pt-4">
+                            <button type="submit" class="btn btn-warning px-5 shadow fw-bold text-dark">
+                                <i class="bi bi-save me-2"></i> Değişiklikleri Kaydet
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 d-none d-lg-block">
+            <div class="alert alert-warning border-0 shadow-sm p-4 h-100">
+                <h6 class="fw-bold"><i class="bi bi-exclamation-triangle-fill me-2"></i> Dikkat</h6>
+                <hr>
+                <p class="small">
+                    Kategori adını değiştirdiğinizde, bu kategoriye bağlı olan tüm ürünler yeni isim altında listelenmeye devam edecektir.
+                </p>
+                <p class="small mb-0 text-muted">
+                    İşlem sonrası sistem önbelleği otomatik olarak güncellenecektir.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @* İstemci taraflı doğrulama (Validation) scriptleri *@
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -14,6 +14,7 @@
           "MediatR": "12.4.1",
           "Microsoft.AspNetCore.Identity": "2.2.0",
           "MuratYilmaz.Domain": "1.0.0",
+          "TS.EntityFrameworkCore.GenericRepository": "8.0.3",
           "TS.Result": "8.0.6"
         },
         "runtime": {

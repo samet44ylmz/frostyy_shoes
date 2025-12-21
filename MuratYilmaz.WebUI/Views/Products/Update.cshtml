@@ -1,0 +1,99 @@
+﻿@model MuratYilmaz.Application.Features.Products.UpdateProduct.UpdateProductCommand
+
+@{
+    ViewData["Title"] = "Ürün Düzenle";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning text-dark">
+                <h4 class="mb-0"><i class="bi bi-pencil-square"></i> Ürün Düzenle</h4>
+            </div>
+            <div class="card-body">
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">
+                        <i class="bi bi-exclamation-triangle-fill"></i> @ViewBag.Error
+                    </div>
+                }
+
+                <form asp-action="Update" method="post" enctype="multipart/form-data">
+
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="ImageUrl" />
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Ürün Adı</label>
+                        <input type="text" class="form-control" asp-for="Name" required />
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Fiyat</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₺</span>
+                                <input type="text" class="form-control" asp-for="Price" required />
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Cinsiyet</label>
+                            <select class="form-select" asp-for="Gender">
+                                <option value="Unisex">Unisex</option>
+                                <option value="Erkek">Erkek</option>
+                                <option value="Kadın">Kadın</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Açıklama</label>
+                        <textarea class="form-control" asp-for="Description" rows="3"></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Kategori</label>
+                            <select class="form-select" asp-for="CategoryId" asp-items="ViewBag.Categories">
+                                <option value="">Seçiniz...</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Ürün Tipi</label>
+                            <select class="form-select" asp-for="ProductTypeId" asp-items="ViewBag.ProductTypes">
+                                <option value="">Seçiniz...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Ürün Resmi</label>
+
+                        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                        {
+                            <div class="d-flex align-items-center mb-2 p-2 border rounded bg-light">
+                                <img src="@Model.ImageUrl" width="80" height="80" class="rounded me-3" style="object-fit:cover;" />
+                                <div>
+                                    <small class="text-muted d-block fw-bold">Mevcut Resim</small>
+                                    <span class="badge bg-info text-dark">Değiştirmek istemiyorsanız boş bırakın.</span>
+                                </div>
+                            </div>
+                        }
+
+                        <input type="file" class="form-control" name="imageFile" accept="image/*" />
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                        <a href="/Products/Index" class="btn btn-secondary me-md-2">
+                            <i class="bi bi-x-circle"></i> İptal
+                        </a>
+                        <button type="submit" class="btn btn-warning text-dark px-4">
+                            <i class="bi bi-check-circle"></i> Güncelle
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

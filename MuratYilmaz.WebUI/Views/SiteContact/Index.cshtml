@@ -1,0 +1,160 @@
+﻿@model List<MuratYilmaz.Domain.Entities.ContactInfo>
+
+@{
+    Layout = "_SiteLayout";
+    ViewData["Title"] = "İletişim";
+}
+
+@section Styles {
+    <style>
+        body {
+            background-color: #fcfcfc;
+        }
+
+        /* Başlık Alanı */
+        .contact-head {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+            .contact-head h4 {
+                font-size: 13px;
+                color: #999;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                margin-bottom: 15px;
+            }
+
+            .contact-head h2 {
+                font-size: 42px;
+                color: #333;
+                font-family: 'Merriweather', serif;
+                font-weight: 700;
+            }
+
+            .contact-head p {
+                color: #777;
+                max-width: 600px;
+                margin: 20px auto 0;
+                font-size: 15px;
+                line-height: 1.6;
+            }
+
+        /* Kart Tasarımı */
+        .contact-card {
+            background: #fff;
+            padding: 50px 20px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03); /* Zarif gölge */
+            transition: all 0.4s ease;
+            margin-bottom: 30px;
+            height: 100%; /* Eşit yükseklik */
+            border: 1px solid #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .contact-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+                border-color: transparent;
+            }
+
+        /* İkon Yuvarlağı (Gold/Kahve Tonu) */
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background-color: #79664f; /* Resimdeki kahverengi */
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 20px rgba(121, 102, 79, 0.3);
+        }
+
+        /* Entity'den gelen Başlık (Title) */
+        .contact-card h5 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #79664f;
+            margin-bottom: 15px;
+            font-family: 'Merriweather', serif;
+        }
+
+        /* Entity'den gelen İçerik (Content) */
+        .contact-card .main-link {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: 0.3s;
+            word-break: break-all; /* Uzun mailleri kırar */
+        }
+
+            .contact-card .main-link:hover {
+                color: #79664f;
+            }
+
+        /* Entity'den gelen Açıklama (Description) */
+        .contact-card .sub-text {
+            font-size: 13px;
+            color: #999;
+            margin: 0;
+        }
+    </style>
+}
+
+
+
+<div id="content" class="padding-top-100 padding-bottom-100">
+    <div class="container">
+
+        <div class="contact-head">
+            <h4>İLETİŞİM BİLGİLERİMİZ</h4>
+            <h2>Bize Ulaşın</h2>
+            <p>Sorularınızı yanıtlamaya ve size en iyi hizmeti sunmaya hazırız.</p>
+        </div>
+
+        <div class="row">
+
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <div class="col-lg-4 col-md-6 col-sm-6">
+                        <div class="contact-card">
+                            <div class="icon-box">
+                                <i class="@(!string.IsNullOrEmpty(item.Icon) ? item.Icon : "fa fa-info")"></i>
+                            </div>
+
+                            <h5>@item.Title</h5>
+
+                            <a href="#" class="main-link">
+                                @item.Content
+                            </a>
+
+                            <p class="sub-text">@item.Description</p>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-md-12 text-center">
+                    <div class="alert alert-warning">
+                        Henüz iletişim bilgisi eklenmemiş. Lütfen Admin panelinden ekleyiniz.
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>

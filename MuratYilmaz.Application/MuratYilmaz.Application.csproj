@@ -13,11 +13,8 @@
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="11.10.0" />
     <PackageReference Include="MediatR" Version="12.4.1" />
     <PackageReference Include="Microsoft.AspNetCore.Identity" Version="2.2.0" />
+    <PackageReference Include="TS.EntityFrameworkCore.GenericRepository" Version="8.0.3" />
     <PackageReference Include="TS.Result" Version="8.0.6" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\MuratYilmaz.Domain\MuratYilmaz.Domain.csproj" />
   </ItemGroup>
 
 </Project>

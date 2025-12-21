@@ -1,107 +1,61 @@
-using System.Threading.RateLimiting;
-using DefaultCorsPolicyNugetPackage;
-using HealthChecks.UI.Client;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Diagnostics.HealthChecks;
-using Microsoft.AspNetCore.OData;
-using Microsoft.AspNetCore.RateLimiting;
-using Microsoft.Extensions.Diagnostics.HealthChecks;
-using Microsoft.OpenApi.Models;
 using MuratYilmaz.Application;
 using MuratYilmaz.Infrastructure;
-using MuratYilmaz.WebAPI.Middlewares;
+using MuratYilmaz.Web.Middlewares; // Proje adýn farklýysa ampulden düzelt
+using Microsoft.AspNetCore.OData;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// --- SERVÝS KAYITLARI (BUILDER) ---
+
+// 1. MVC Desteðini ekle (API'deki AddControllers yerine bu gelir)
+builder.Services.AddControllersWithViews().AddOData(action =>
+{
+    action.EnableQueryFeatures();
+});
+
+// 2. Senin Katmanlarýný Tanýt (Beyin Nakli Burasý)
+builder.Services.AddApplication(); // MediatR ve Mapper'lar burada ayaða kalkar
+builder.Services.AddInfrastructure(builder.Configuration); // DbContext ve Repository'ler burada
+
+// 3. Response Compression (API'den aldýk)
 builder.Services.AddResponseCompression(options =>
 {
     options.EnableForHttps = true;
 });
 
-builder.Services.AddDefaultCors();
-builder.Services.AddApplication();
-builder.Services.AddInfrastructure(builder.Configuration);
-
+// 4. Hata Yönetimi
 builder.Services.AddExceptionHandler<ExceptionHandler>();
 builder.Services.AddProblemDetails();
 
-builder.Services.AddControllers().AddOData(action =>
-{
-    action.EnableQueryFeatures();
-});
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(setup =>
-{
-    var jwtSecuritySheme = new OpenApiSecurityScheme
-    {
-        BearerFormat = "JWT",
-        Name = "JWT Authentication",
-        In = ParameterLocation.Header,
-        Type = SecuritySchemeType.Http,
-        Scheme = JwtBearerDefaults.AuthenticationScheme,
-        Description = "Put **_ONLY_** yourt JWT Bearer token on textbox below!",
-
-        Reference = new OpenApiReference
-        {
-            Id = JwtBearerDefaults.AuthenticationScheme,
-            Type = ReferenceType.SecurityScheme
-        }
-    };
-
-    setup.AddSecurityDefinition(jwtSecuritySheme.Reference.Id, jwtSecuritySheme);
-
-    setup.AddSecurityRequirement(new OpenApiSecurityRequirement
-                {
-                    { jwtSecuritySheme, Array.Empty<string>() }
-                });
-});
-
-builder.Services.AddRateLimiter(options =>
-{
-    options.AddFixedWindowLimiter("fixed", options =>
-    {
-        options.QueueLimit = 100;
-        options.PermitLimit = 100;
-        options.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
-        options.Window = TimeSpan.FromSeconds(1);
-    });
-});
-
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
+// --- MIDDLEWARE HATTI (APP) ---
+
+if (!app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseExceptionHandler("/Home/Error");
+    app.UseHsts();
 }
 
 app.UseHttpsRedirection();
 
-app.UseResponseCompression();
+// 5. Statik Dosyalar (Resim, CSS, JS için ÞART)
+app.UseStaticFiles();
 
-app.UseCors();
+app.UseRouting();
 
+// 6. Kimlik Doðrulama (Login yapacaksan bunlar durmalý)
 app.UseAuthentication();
-
 app.UseAuthorization();
 
-app.UseRateLimiter();
+app.UseResponseCompression();
 
-app.UseExceptionHandler();
-
-app.MapControllers().RequireRateLimiting("fixed").RequireAuthorization();
-
+// 7. Ýlk Kullanýcýyý Oluþtur (Senin özel middleware'in)
 ExtensionsMiddleware.CreateFirstUser(app);
 
-app.MapHealthChecks("/health-check", new HealthCheckOptions
-{
-    ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse,
-    ResultStatusCodes =
-    {
-        [HealthStatus.Healthy] = StatusCodes.Status200OK,
-        [HealthStatus.Degraded] = StatusCodes.Status200OK,
-        [HealthStatus.Unhealthy] = StatusCodes.Status503ServiceUnavailable,
-    }
-});
+// 8. MVC Rota Tanýmý (Siteye girince ilk nereye gitsin?)
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();

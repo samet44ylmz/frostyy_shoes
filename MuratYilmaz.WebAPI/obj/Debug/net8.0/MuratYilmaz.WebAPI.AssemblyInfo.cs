@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MuratYilmaz.WebAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5c506601fdd0522451964787f8b8a92a06d9db16")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d2548c40d669ab64e19bf667946db8b9eedcc113")]
 [assembly: System.Reflection.AssemblyProductAttribute("MuratYilmaz.WebAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MuratYilmaz.WebAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

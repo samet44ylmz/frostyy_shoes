@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\MuratYilmaz\\MuratYilmaz\\MuratYilmaz.Infrastructure\\MuratYilmaz.Infrastructure.csproj": {}
+    "C:\\frostyy_shoes\\MuratYilmaz.Infrastructure\\MuratYilmaz.Infrastructure.csproj": {}
   },
   "projects": {
-    "C:\\MuratYilmaz\\MuratYilmaz\\MuratYilmaz.Application\\MuratYilmaz.Application.csproj": {
+    "C:\\frostyy_shoes\\MuratYilmaz.Application\\MuratYilmaz.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\MuratYilmaz\\MuratYilmaz\\MuratYilmaz.Application\\MuratYilmaz.Application.csproj",
+        "projectUniqueName": "C:\\frostyy_shoes\\MuratYilmaz.Application\\MuratYilmaz.Application.csproj",
         "projectName": "MuratYilmaz.Application",
-        "projectPath": "C:\\MuratYilmaz\\MuratYilmaz\\MuratYilmaz.Application\\MuratYilmaz.Application.csproj",
+        "projectPath": "C:\\frostyy_shoes\\MuratYilmaz.Application\\MuratYilmaz.Application.csproj",
         "packagesPath": "C:\\Users\\HUAWEI\\.nuget\\packages\\",
-        "outputPath": "C:\\MuratYilmaz\\MuratYilmaz\\MuratYilmaz.Application\\obj\\",
+        "outputPath": "C:\\frostyy_shoes\\MuratYilmaz.Application\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\MuratYilmaz\\MuratYilmaz\\NuGet.Config",
+          "C:\\frostyy_shoes\\NuGet.Config",
           "C:\\Users\\HUAWEI\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
@@ -34,8 +34,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\MuratYilmaz\\MuratYilmaz\\MuratYilmaz.Domain\\MuratYilmaz.Domain.csproj": {
-                "projectPath": "C:\\MuratYilmaz\\MuratYilmaz\\MuratYilmaz.Domain\\MuratYilmaz.Domain.csproj"
+              "C:\\frostyy_shoes\\MuratYilmaz.Domain\\MuratYilmaz.Domain.csproj": {
+                "projectPath": "C:\\frostyy_shoes\\MuratYilmaz.Domain\\MuratYilmaz.Domain.csproj"
               }
             }
           }
@@ -77,6 +77,10 @@
               "target": "Package",
               "version": "[2.2.0, )"
             },
+            "TS.EntityFrameworkCore.GenericRepository": {
+              "target": "Package",
+              "version": "[8.0.3, )"
+            },
             "TS.Result": {
               "target": "Package",
               "version": "[8.0.6, )"
@@ -102,20 +106,20 @@
         }
       }
     },
-    "C:\\MuratYilmaz\\MuratYilmaz\\MuratYilmaz.Domain\\MuratYilmaz.Domain.csproj": {
+    "C:\\frostyy_shoes\\MuratYilmaz.Domain\\MuratYilmaz.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\MuratYilmaz\\MuratYilmaz\\MuratYilmaz.Domain\\MuratYilmaz.Domain.csproj",
+        "projectUniqueName": "C:\\frostyy_shoes\\MuratYilmaz.Domain\\MuratYilmaz.Domain.csproj",
         "projectName": "MuratYilmaz.Domain",
-        "projectPath": "C:\\MuratYilmaz\\MuratYilmaz\\MuratYilmaz.Domain\\MuratYilmaz.Domain.csproj",
+        "projectPath": "C:\\frostyy_shoes\\MuratYilmaz.Domain\\MuratYilmaz.Domain.csproj",
         "packagesPath": "C:\\Users\\HUAWEI\\.nuget\\packages\\",
-        "outputPath": "C:\\MuratYilmaz\\MuratYilmaz\\MuratYilmaz.Domain\\obj\\",
+        "outputPath": "C:\\frostyy_shoes\\MuratYilmaz.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\MuratYilmaz\\MuratYilmaz\\NuGet.Config",
+          "C:\\frostyy_shoes\\NuGet.Config",
           "C:\\Users\\HUAWEI\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
@@ -184,20 +188,20 @@
         }
       }
     },
-    "C:\\MuratYilmaz\\MuratYilmaz\\MuratYilmaz.Infrastructure\\MuratYilmaz.Infrastructure.csproj": {
+    "C:\\frostyy_shoes\\MuratYilmaz.Infrastructure\\MuratYilmaz.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\MuratYilmaz\\MuratYilmaz\\MuratYilmaz.Infrastructure\\MuratYilmaz.Infrastructure.csproj",
+        "projectUniqueName": "C:\\frostyy_shoes\\MuratYilmaz.Infrastructure\\MuratYilmaz.Infrastructure.csproj",
         "projectName": "MuratYilmaz.Infrastructure",
-        "projectPath": "C:\\MuratYilmaz\\MuratYilmaz\\MuratYilmaz.Infrastructure\\MuratYilmaz.Infrastructure.csproj",
+        "projectPath": "C:\\frostyy_shoes\\MuratYilmaz.Infrastructure\\MuratYilmaz.Infrastructure.csproj",
         "packagesPath": "C:\\Users\\HUAWEI\\.nuget\\packages\\",
-        "outputPath": "C:\\MuratYilmaz\\MuratYilmaz\\MuratYilmaz.Infrastructure\\obj\\",
+        "outputPath": "C:\\frostyy_shoes\\MuratYilmaz.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\MuratYilmaz\\MuratYilmaz\\NuGet.Config",
+          "C:\\frostyy_shoes\\NuGet.Config",
           "C:\\Users\\HUAWEI\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
@@ -214,11 +218,11 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\MuratYilmaz\\MuratYilmaz\\MuratYilmaz.Application\\MuratYilmaz.Application.csproj": {
-                "projectPath": "C:\\MuratYilmaz\\MuratYilmaz\\MuratYilmaz.Application\\MuratYilmaz.Application.csproj"
+              "C:\\frostyy_shoes\\MuratYilmaz.Application\\MuratYilmaz.Application.csproj": {
+                "projectPath": "C:\\frostyy_shoes\\MuratYilmaz.Application\\MuratYilmaz.Application.csproj"
               },
-              "C:\\MuratYilmaz\\MuratYilmaz\\MuratYilmaz.Domain\\MuratYilmaz.Domain.csproj": {
-                "projectPath": "C:\\MuratYilmaz\\MuratYilmaz\\MuratYilmaz.Domain\\MuratYilmaz.Domain.csproj"
+              "C:\\frostyy_shoes\\MuratYilmaz.Domain\\MuratYilmaz.Domain.csproj": {
+                "projectPath": "C:\\frostyy_shoes\\MuratYilmaz.Domain\\MuratYilmaz.Domain.csproj"
               }
             }
           }

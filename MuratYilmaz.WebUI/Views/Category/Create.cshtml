@@ -1,0 +1,68 @@
+﻿@model MuratYilmaz.Application.Features.Categories.CreateCategory.CreateCategoryCommand
+
+@{
+    ViewData["Title"] = "Yeni Kategori Tanımla";
+}
+
+<div class="container-fluid p-0">
+    <div class="d-flex justify-content-between align-items-center mb-4 bg-white p-3 shadow-sm rounded">
+        <h4 class="m-0 text-dark fw-bold">
+            <i class="bi bi-plus-circle-fill text-success me-2"></i> Yeni Kategori Tanımla
+        </h4>
+        <a asp-action="Index" class="btn btn-outline-secondary px-4">
+            <i class="bi bi-arrow-left me-2"></i> Listeye Dön
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-12 col-lg-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3 border-bottom">
+                    <h6 class="m-0 fw-bold text-secondary">Kategori Bilgileri</h6>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post">
+                        @* Aşağıdaki alan, Controller tarafındaki result.ErrorMessages 
+                           içindeki "Kategori adı daha önce kullanılmış" gibi hataları gösterir.
+                        *@
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger shadow-sm border-0" role="alert"></div>
+
+                        <div class="mb-4">
+                            <label asp-for="Name" class="form-label fw-semibold text-muted">Kategori Adı</label>
+                            <input asp-for="Name" class="form-control form-control-lg border-2 shadow-none"
+                                   placeholder="Örn: Elektronik, Giyim vb." autocomplete="off" />
+                            <span asp-validation-for="Name" class="text-danger small mt-1"></span>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end border-top pt-4">
+                            <button type="reset" class="btn btn-light px-4">Formu Temizle</button>
+                            <button type="submit" class="btn btn-primary px-5 shadow">
+                                <i class="bi bi-check-circle me-2"></i> Kategoriyi Kaydet
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 d-none d-lg-block">
+            <div class="alert alert-info border-0 shadow-sm p-4 h-100">
+                <h6 class="fw-bold"><i class="bi bi-info-circle-fill me-2"></i> Sistem Notu</h6>
+                <hr>
+                <p class="small">
+                    Kategori tanımlarken lütfen kısa ve açıklayıcı isimler tercih ediniz.
+                </p>
+                <p class="small mb-0">
+                    Kayıt işlemi sonrasında sistem önbelleği (cache) otomatik olarak temizlenecektir.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @* İstemci taraflı doğrulama (Client-side validation) için gereklidir *@
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

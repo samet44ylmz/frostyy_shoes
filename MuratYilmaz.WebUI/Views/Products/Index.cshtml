@@ -1,0 +1,190 @@
+﻿@using MuratYilmaz.Domain.Entities
+@model List<Product>
+
+@{
+    ViewData["Title"] = "Ürün Listesi";
+
+    // Controller'dan gelen sayfa bilgisi
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 1;
+
+    // Sıra numarasını sayfalara göre ayarlama (Her sayfa 10'lu olduğu için)
+    // 1. Sayfa: 0'dan başlar (döngüde 1 olur)
+    // 2. Sayfa: 10'dan başlar (döngüde 11 olur)
+    int rowStart = (currentPage - 1) * 10;
+}
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-bold text-primary"><i class="bi bi-box-seam me-2"></i>Ürün Listesi</h5>
+        <a href="/Products/Create" class="btn btn-primary btn-sm shadow-sm">
+            <i class="bi bi-plus-lg me-1"></i> Yeni Ürün Ekle
+        </a>
+    </div>
+    <div class="card-body">
+
+        @* Mesajlar *@
+        @if (TempData["Message"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>@TempData["Message"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 50px;">#</th> @* SIRA NUMARASI BAŞLIĞI *@
+                        <th style="width: 80px;">Görsel</th>
+                        <th>Ürün Adı</th>
+                        <th>Fiyat</th>
+                        <th>Açıklama</th>
+                        <th>Kategori</th>
+                        <th style="width: 130px;" class="text-end">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                @* SIRA NUMARASI HÜCRESİ *@
+                                <td class="fw-bold text-muted">@(++rowStart)</td>
+
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                    {
+                                        <img src="@item.ImageUrl" class="rounded border" width="50" height="50" style="object-fit:cover;" />
+                                    }
+                                    else
+                                    {
+                                        <div class="bg-light rounded border d-flex align-items-center justify-content-center text-muted" style="width: 50px; height: 50px;">
+                                            <i class="bi bi-image"></i>
+                                        </div>
+                                    }
+                                </td>
+                                <td class="fw-bold text-dark">@item.Name</td>
+                                <td class="text-success fw-bold">@item.Price.ToString("N2") ₺</td>
+                                <td class="text-muted small">
+                                    @if (item.Description != null && item.Description.Length > 50)
+                                    {
+                                        @item.Description.Substring(0, 50)
+                            
+                                        <text>...</text>
+                                    }
+                                    else
+                                    {
+                                        @item.Description
+                                    }
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-10">
+                                        @(item.Category?.Name ?? "-")
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    <a href="/Products/Update/@item.Id" class="btn btn-outline-warning btn-sm" title="Düzenle">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <button onclick="deleteProduct('@item.Id')" class="btn btn-outline-danger btn-sm" title="Sil">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-5 text-muted">
+                                <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                                Kayıtlı ürün bulunamadı.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @* --- SAYFALAMA (PAGINATION) --- *@
+        @if (totalPages > 1)
+        {
+            <nav aria-label="Page navigation" class="mt-4">
+                <ul class="pagination justify-content-center">
+
+                    <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                        <a class="page-link" href="/Products/Index?page=@(currentPage - 1)" tabindex="-1">
+                            <i class="bi bi-chevron-left"></i> Önceki
+                        </a>
+                    </li>
+
+                    @for (int i = 1; i <= totalPages; i++)
+                    {
+                        <li class="page-item @(currentPage == i ? "active" : "")">
+                            <a class="page-link" href="/Products/Index?page=@i">@i</a>
+                        </li>
+                    }
+
+                    <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                        <a class="page-link" href="/Products/Index?page=@(currentPage + 1)">
+                            Sonraki <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+        }
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    function deleteProduct(id) {
+        Swal.fire({
+            title: 'Silmek istediğinize emin misiniz?',
+            text: "Bu işlem geri alınamaz!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#dc3545',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Evet, Sil!',
+            cancelButtonText: 'İptal'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: '/Products/Delete',
+                    type: 'POST',
+                    data: { id: id },
+                    success: function (res) {
+                        if (res.success) {
+                            Swal.fire({
+                                title: 'Silindi!',
+                                text: res.message,
+                                icon: 'success',
+                                timer: 1500,
+                                showConfirmButton: false
+                            }).then(() => location.reload());
+                        } else {
+                            Swal.fire('Hata!', res.message, 'error');
+                        }
+                    },
+                    error: function() {
+                        Swal.fire('Hata!', 'Sunucu ile iletişim kurulamadı.', 'error');
+                    }
+                });
+            }
+        })
+    }
+</script>

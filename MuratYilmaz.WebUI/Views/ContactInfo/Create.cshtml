@@ -1,0 +1,52 @@
+﻿@model MuratYilmaz.WebUI.Application.Features.ContactInfos.CreateContactInfo.CreateContactInfoCommand
+
+@{
+    ViewData["Title"] = "Yeni İletişim Bilgisi";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Yeni Kayıt Ekle</h5>
+            </div>
+            <div class="card-body">
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+
+                <form asp-action="Create" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Başlık</label>
+                        <input type="text" class="form-control" name="Title" placeholder="Örn: E-posta Gönder" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">İçerik</label>
+                        <input type="text" class="form-control" name="Content" placeholder="Örn: info@site.com" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Açıklama</label>
+                        <input type="text" class="form-control" name="Description" placeholder="Örn: Sorularınız için bize yazın" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">İkon (Bootstrap Icon Class)</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-star"></i></span>
+                            <input type="text" class="form-control" name="Icon" placeholder="Örn: bi bi-envelope" required />
+                        </div>
+                        <small class="text-muted">Bootstrap Icons class ismini yazın.</small>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="/ContactInfo/Index" class="btn btn-secondary">İptal</a>
+                        <button type="submit" class="btn btn-success">Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

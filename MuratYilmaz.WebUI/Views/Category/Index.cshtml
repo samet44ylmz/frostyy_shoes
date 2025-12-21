@@ -1,0 +1,105 @@
+﻿@model List<MuratYilmaz.Domain.Entities.Category>
+
+@{
+    ViewData["Title"] = "Kategori Yönetimi";
+}
+
+<div class="container-fluid p-0">
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 bg-white p-3 shadow-sm rounded gap-3">
+        <h4 class="m-0 text-dark fw-bold text-center text-md-start">
+            <i class="bi bi-tags-fill text-primary me-2"></i> Kategori Yönetim Paneli
+        </h4>
+        <a href="/Category/Create" class="btn btn-primary shadow-sm px-4 py-2">
+            <i class="bi bi-plus-circle me-2"></i> Yeni Kategori Tanımla
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0 w-100 mb-5">
+        <div class="card-body p-0">
+            @* 'table-responsive' sınıfı mobil cihazlarda tablonun sidebar'ı itmesini 
+               engeller ve parmakla sağa-sola kaydırılabilmesini sağlar.
+            *@
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="bg-light text-secondary">
+                        <tr>
+                            <th class="ps-4" style="width: 80px;">No</th>
+                            <th>Kategori Tanımı</th>
+                            <th class="text-end pe-4">Yönetimsel İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            int index = 1;
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4 text-muted">@index</td>
+                                    <td class="fw-semibold text-dark">
+                                        @* Mobilde metnin çok uzun olup tabloyu dağıtmaması için 'text-truncate' kullanılabilir *@
+                                        <span class="d-inline-block text-truncate" style="max-width: 200px;">
+                                            @item.Name
+                                        </span>
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        @* Butonlar mobilde daha kolay tıklanması için minimum boyutlarda optimize edildi *@
+                                        <div class="btn-group gap-2">
+                                            <a href="/Category/Edit/@item.Id" class="btn btn-sm btn-outline-secondary d-flex align-items-center" title="Düzenle">
+                                                <i class="bi bi-pencil-square me-1"></i> <span class="d-none d-lg-inline">Düzenle</span>
+                                            </a>
+
+                                            <button onclick="confirmDeletion('@item.Id')"
+                                                    class="btn btn-sm btn-outline-danger d-flex align-items-center" title="Sil">
+                                                <i class="bi bi-trash me-1"></i> <span class="d-none d-lg-inline">Sil</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                index++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="3" class="text-center py-5">
+                                    <i class="bi bi-info-circle fs-3 text-muted d-block mb-3"></i>
+                                    <span class="text-muted">Sistemde kayıtlı kategori verisi bulunamadı.</span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function confirmDeletion(id) {
+            Swal.fire({
+                title: 'Emin misiniz?',
+                text: "Bu kategoriyi sildiğinizde geri alamazsınız!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33', // Silme butonu kırmızısı
+                cancelButtonColor: '#6c757d', // İptal butonu grisi
+                confirmButtonText: '<i class="bi bi-trash"></i> Evet, Sil!',
+                cancelButtonText: 'Vazgeç',
+                reverseButtons: true, // Butonların yerini mobilde daha ergonomik yapar
+                customClass: {
+                    confirmButton: 'btn btn-danger px-4 mx-2',
+                    cancelButton: 'btn btn-secondary px-4 mx-2'
+                },
+                buttonsStyling: false // Bootstrap sınıflarını kullanmak için
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Kullanıcı onay verdiğinde silme URL'sine yönlendirilir
+                    window.location.href = '/Category/Delete/' + id;
+                }
+            })
+        }
+    </script>
+}

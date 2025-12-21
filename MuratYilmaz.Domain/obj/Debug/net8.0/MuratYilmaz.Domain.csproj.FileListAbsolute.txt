@@ -24,3 +24,16 @@ C:\MuratYilmaz\MuratYilmaz\MuratYilmaz.Domain\obj\Debug\net8.0\MuratYilmaz.Domai
 C:\MuratYilmaz\MuratYilmaz\MuratYilmaz.Domain\obj\Debug\net8.0\refint\MuratYilmaz.Domain.dll
 C:\MuratYilmaz\MuratYilmaz\MuratYilmaz.Domain\obj\Debug\net8.0\MuratYilmaz.Domain.pdb
 C:\MuratYilmaz\MuratYilmaz\MuratYilmaz.Domain\obj\Debug\net8.0\ref\MuratYilmaz.Domain.dll
+C:\frostyy_shoes\MuratYilmaz.Domain\bin\Debug\net8.0\MuratYilmaz.Domain.deps.json
+C:\frostyy_shoes\MuratYilmaz.Domain\bin\Debug\net8.0\MuratYilmaz.Domain.dll
+C:\frostyy_shoes\MuratYilmaz.Domain\bin\Debug\net8.0\MuratYilmaz.Domain.pdb
+C:\frostyy_shoes\MuratYilmaz.Domain\obj\Debug\net8.0\MuratYilmaz.Domain.csproj.AssemblyReference.cache
+C:\frostyy_shoes\MuratYilmaz.Domain\obj\Debug\net8.0\MuratYilmaz.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\frostyy_shoes\MuratYilmaz.Domain\obj\Debug\net8.0\MuratYilmaz.Domain.AssemblyInfoInputs.cache
+C:\frostyy_shoes\MuratYilmaz.Domain\obj\Debug\net8.0\MuratYilmaz.Domain.AssemblyInfo.cs
+C:\frostyy_shoes\MuratYilmaz.Domain\obj\Debug\net8.0\MuratYilmaz.Domain.csproj.CoreCompileInputs.cache
+C:\frostyy_shoes\MuratYilmaz.Domain\obj\Debug\net8.0\MuratYilmaz.Domain.sourcelink.json
+C:\frostyy_shoes\MuratYilmaz.Domain\obj\Debug\net8.0\MuratYilmaz.Domain.dll
+C:\frostyy_shoes\MuratYilmaz.Domain\obj\Debug\net8.0\refint\MuratYilmaz.Domain.dll
+C:\frostyy_shoes\MuratYilmaz.Domain\obj\Debug\net8.0\MuratYilmaz.Domain.pdb
+C:\frostyy_shoes\MuratYilmaz.Domain\obj\Debug\net8.0\ref\MuratYilmaz.Domain.dll

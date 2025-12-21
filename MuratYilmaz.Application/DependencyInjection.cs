@@ -1,22 +1,26 @@
 ﻿using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
-using MuratYilmaz.Application.Behaviors;
+using System.Reflection;
 
-namespace MuratYilmaz.Application
+// HATA BURADAYDI: Burası "WebUI" olmalı ki Program.cs bulabilsin
+namespace MuratYilmaz.WebUI.Application
 {
     public static class DependencyInjection
     {
         public static IServiceCollection AddApplication(this IServiceCollection services)
         {
-            services.AddAutoMapper(typeof(DependencyInjection).Assembly);
+            var assembly = Assembly.GetExecutingAssembly();
+
+            services.AddAutoMapper(assembly);
 
             services.AddMediatR(conf =>
             {
-                conf.RegisterServicesFromAssemblies(typeof(DependencyInjection).Assembly);
-                conf.AddOpenBehavior(typeof(ValidationBehavior<,>));
+                conf.RegisterServicesFromAssemblies(assembly);
+                // ValidationBehavior hata veriyorsa aşağıdaki satırı sil:
+                // conf.AddOpenBehavior(typeof(ValidationBehavior<,>)); 
             });
 
-            services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
+            services.AddValidatorsFromAssembly(assembly);
 
             return services;
         }

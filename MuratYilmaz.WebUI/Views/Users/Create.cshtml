@@ -1,0 +1,53 @@
+﻿@model MuratYilmaz.Application.Features.Users.CreateUser.CreateUserCommand
+
+@{
+    ViewData["Title"] = "Yeni Kullanıcı Ekle";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow border-0 rounded-3">
+            <div class="card-header bg-primary text-white py-3">
+                <h5 class="mb-0 fw-bold"><i class="bi bi-person-plus-fill me-2"></i> Yeni Kullanıcı Kaydı</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create" method="post" autocomplete="off">
+
+                    <input type="text" name="prevent_autofill" id="prevent_autofill" value="" style="display:none;" />
+                    <input type="password" name="password_step_2" id="password_step_2" value="" style="display:none;" />
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label small fw-bold text-secondary">Ad</label>
+                            <input asp-for="FirstName" class="form-control" autocomplete="off" />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label small fw-bold text-secondary">Soyad</label>
+                            <input asp-for="LastName" class="form-control" autocomplete="off" />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-secondary">Kullanıcı Adı</label>
+                        <input asp-for="UserName" class="form-control" autocomplete="off" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-secondary">E-Posta Adresi</label>
+                        <input asp-for="Email" type="email" class="form-control" autocomplete="off" />
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-secondary">Şifre</label>
+                        <input asp-for="Password" type="password" class="form-control" autocomplete="new-password" />
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary py-2 fw-bold shadow-sm">Kullanıcıyı Oluştur</button>
+                        <a href="/Users/Index" class="btn btn-light border py-2">Listeye Dön</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

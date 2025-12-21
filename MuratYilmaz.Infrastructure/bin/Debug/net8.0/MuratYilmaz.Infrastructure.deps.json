@@ -938,6 +938,7 @@
           "FluentValidation.DependencyInjectionExtensions": "11.10.0",
           "MediatR": "12.4.1",
           "MuratYilmaz.Domain": "1.0.0",
+          "TS.EntityFrameworkCore.GenericRepository": "8.0.3",
           "TS.Result": "8.0.6"
         },
         "runtime": {

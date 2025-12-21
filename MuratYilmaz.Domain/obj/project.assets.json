@@ -989,17 +989,17 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\MuratYilmaz\\MuratYilmaz\\MuratYilmaz.Domain\\MuratYilmaz.Domain.csproj",
+      "projectUniqueName": "C:\\frostyy_shoes\\MuratYilmaz.Domain\\MuratYilmaz.Domain.csproj",
       "projectName": "MuratYilmaz.Domain",
-      "projectPath": "C:\\MuratYilmaz\\MuratYilmaz\\MuratYilmaz.Domain\\MuratYilmaz.Domain.csproj",
+      "projectPath": "C:\\frostyy_shoes\\MuratYilmaz.Domain\\MuratYilmaz.Domain.csproj",
       "packagesPath": "C:\\Users\\HUAWEI\\.nuget\\packages\\",
-      "outputPath": "C:\\MuratYilmaz\\MuratYilmaz\\MuratYilmaz.Domain\\obj\\",
+      "outputPath": "C:\\frostyy_shoes\\MuratYilmaz.Domain\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\MuratYilmaz\\MuratYilmaz\\NuGet.Config",
+        "C:\\frostyy_shoes\\NuGet.Config",
         "C:\\Users\\HUAWEI\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"

@@ -1,0 +1,243 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    
+        <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Frosty Shoes">
+    <meta name="theme-color" content="#2d3a4b">
+    <link rel="shortcut icon" type="image/jpeg" href="~/e-ticaret template/main_files/html/images/frosty_logo.jpeg">
+    <title>@ViewData["Title"] - FROSTYY SHOES</title>
+    <meta name="description" content="Frosty Shoes ile dört mevsim şıklık! En tarz kadın bot, çizme ve deri çantaların yanı sıra; konforlu yazlık ayakkabı, sandalet ve terlik modellerini keşfedin. Erkek deri ayakkabı, cüzdan ve mevsimlik tasarımlar şimdi sizlerle.,Bacak boyunu uzun gösteren çorap çizmeler, stil sahibi topuklu botlar, zincirli baget çantalar ve telefon bölmeli cüzdan modelleri. Ofis şıklığından gece davetlerine, tarzını yansıtan kadın koleksiyonu Frostyy Shoes'da.">
+
+    <meta name="keywords" content="kışlık bot, yazlık ayakkabı, mevsimlik ayakkabı, baharlık ayakkabı, kadın kışlık çizme, erkek kışlık bot, yazlık deri sandalet, deri terlik, sonbahar ayakkabı modelleri, ilkbahar ayakkabı, 4 mevsim deri ayakkabı, su geçirmez kışlık bot, nefes alan yazlık ayakkabı, sıcak tutan bot, kadın yazlık çanta, kışlık deri eldiven, mevsimlik sneakers, loafer ayakkabı,kadın ayakkabı, kadın deri ayakkabı, deri ayakkabı, erkek deri ayakkabı, erkek deri bot, erkek süet bot, erkek deri cüzdan, erkek süet ayakkabı, kadın bot, kadın çizme bot, kadın deri bot, kadın deri çizme, kadın süet çizme, kadın cüzdan, kadın deri cüzdan, kadın deri çanta, kadın süet çanta, kadın çanta, yazlık ayakkabı, kadın sandalet, erkek sandalet, deri terlik, yazlık deri ayakkabı, babet, mevsimlik ayakkabı, rahat yazlık ayakkabı,En şık kadın deri bot, süet çizme ve çanta modelleri Frosty Shoes'da! Tarzınızı tamamlayan kadın cüzdan, erkek deri ayakkabı, süet bot ve erkek deri cüzdan çeşitlerini hemen inceleyin. Kaliteli ve trend tasarımlar.,kadın ayakkabı, kadın deri ayakkabı, deri ayakkabı, erkek deri ayakkabı, erkek deri bot, erkek süet bot, erkek deri cüzdan, erkek süet ayakkabı, erkek deri ayakkabı, kadın bot, kadın çizme bot, kadın deri bot, kadın deri çizme, kadın süet çizme, kadın cüzdan, kadın deri cüzdan, kadın süet cüzdan, kadın deri çanta, kadın süet çanta, kadın çantakadın topuklu bot, ince topuklu çizme, kalın taban bot, platform bot, çorap çizme, sock boots, süet bootie, bilek boy bot, diz üstü streç çizme, taşlı bot, zincir detaylı çizme, yılan derisi bot, krokodil çizme, omuz çantası, baget çanta, kapitone çanta, tote çanta, abiye çanta, portföy cüzdan, telefon bölmeli cüzdan, kadın cüzdan">
+    
+    <!-- Instagram -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.frostyshoes.com/">
+    <meta property="og:site_name" content="Frosty Shoes">
+    <meta property="og:title" content="@ViewData["Title"] - FROSTY SHOES">
+    <meta property="og:description" content="Frosty Shoes ile dört mevsim şıklık! En tarz kadın bot, çizme ve deri çantaların yanı sıra; konforlu yazlık ayakkabı modellerini keşfedin.">
+    <meta property="og:image" content="https://www.frostyshoes.com/images/logo.png">
+    <script type="application/ld+json">
+        {
+          "@@context": "https://schema.org",
+          "@@type": "Organization",
+          "name": "Frosty Shoes",
+          "url": "https://www.frostyshoes.com",
+          "logo": "https://www.frostyshoes.com/images/logo.png",
+          "sameAs": [
+            "https://www.instagram.com/frostyy_shoes"
+          ]
+        }
+    </script>
+
+    
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"> 
+
+    <link rel="stylesheet" type="text/css" href="~/e-ticaret template/main_files/html/rs-plugin/css/settings.css" media="screen" />
+
+    <link href="~/e-ticaret template/main_files/html/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="~/e-ticaret template/main_files/html/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <link href="~/e-ticaret template/main_files/html/css/ionicons.min.css" rel="stylesheet">
+    <link href="~/e-ticaret template/main_files/html/css/main.css" rel="stylesheet">
+    <link href="~/e-ticaret template/main_files/html/css/style.css" rel="stylesheet">
+    <link href="~/e-ticaret template/main_files/html/css/responsive.css" rel="stylesheet">
+    <link href="~/e-ticaret template/main_files/html/font/flaticon.css" rel="stylesheet">
+
+    <script src="~/e-ticaret template/main_files/html/js/modernizr.js"></script>
+
+    <link href="https://fonts.googleapis.com/css?family=Merriweather:300,400,700,900|Poppins:300,400,500,600,700|Montserrat:300,400,500,600,700,800" rel="stylesheet">
+
+    @RenderSection("Styles", false)
+
+    <style>
+        /* Flex layout to push footer to bottom */
+        #wrap {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #main-content {
+            flex: 1 0 auto;
+        }
+        
+        footer {
+            flex-shrink: 0;
+        }
+        
+        /* Make top bar visible on mobile */
+        .top-bar {
+            display: block !important;
+        }
+        
+        /* Adjust top bar for mobile */
+        @@media (max-width: 767px) {
+            .top-bar .container-full {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 10px;
+            }
+            
+            .top-bar p {
+                margin: 5px 0;
+                font-size: 14px;
+            }
+            
+            .top-bar .call {
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="position-center-center">
+            <div class="ldr"></div>
+        </div>
+    </div>
+
+    <div id="wrap">
+
+        <div class="top-bar">
+            <div class="container-full">
+
+                <p>
+                    <a href="https://www.instagram.com/frostyy_shoes" target="_blank" style="color: inherit; text-decoration: none; font-weight: 500;">
+                        <i class="fab fa-instagram" style="margin-right: 5px;"></i> @@frostyy_shoes
+                    </a>
+                </p>
+
+                <p class="call">
+                    <a href="tel:+905320677702" style="color: inherit; text-decoration: none;">
+                        <i class="icon-call-in"></i> +90 532 067 77 02
+                    </a>
+                </p>
+
+            </div>
+        </div>
+
+        <header>
+            <div class="sticky">
+                <div class="container-full">
+
+                    <div class="logo"> <a href="/" style="font-size: 24px; font-weight: bold; color: #333; text-decoration: none;">Frosty Shoes</a> </div>
+                    <nav class="navbar ownmenu navbar-expand-lg ">
+                        <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span></span> </button>
+                        <div class="collapse navbar-collapse" id="navbarNav">
+                            <ul class="nav">
+                                <li> <a href="/">Anasayfa</a></li>
+                                <li> <a href="/Shop">Ürünler</a></li>
+                                <li> <a asp-controller="SiteAbout" asp-action="Index">Hakkımızda</a></li>
+                                <li> <a asp-controller="SiteContact" asp-action="Index">İletişim</a></li>
+                            </ul>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+        </header>
+
+        <div id="main-content">
+            @RenderBody()
+        </div>
+
+        <footer>
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="about-footer">
+                            <h3 style="font-size: 20px; font-weight: bold; color: #333; margin-bottom: 15px;">Frosty Shoes</h3>
+
+                            <div style="margin-top: 15px; margin-bottom: 20px;">
+                                <p style="font-size: 14px; margin-bottom: 8px; color: #999;">
+                                    <i class="icon-pointer" style="margin-right: 8px;"></i> Adres henüz belli değil
+                                </p>
+                                <p style="font-size: 14px; margin-bottom: 8px; color: #999;">
+                                    <i class="icon-call-end" style="margin-right: 8px;"></i> +90 532 067 77 02
+                                </p>
+                                <p style="font-size: 14px; margin-bottom: 8px; color: #999;">
+                                    <i class="icon-envelope" style="margin-right: 8px;"></i> 
+                                </p>
+                            </div>
+
+                            <div style="margin-top: 10px;">
+                                <!-- Social media icons removed as per request -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5">
+                        <h6 style="font-size: 16px; margin-bottom: 15px;">Links</h6>
+                        <ul class="link two-half" style="font-size: 14px;">
+                            <li><a href="/Shop"> Ürünler</a></li>
+                            <li><a href="/SiteAbout"> Hakkımızda</a></li>
+                            <li><a href="/SiteContact"> İletişim</a></li>
+                            <li><a href="#."> Gizlilik Politikası</a></li>
+                           
+                        </ul>
+                    </div>
+
+                   
+                </div>
+            </div>
+
+            <div class="rights">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12 text-center"> <!-- Changed to full width and centered -->
+                            <p>© 2025 Frosty Shoes Bütün Hakları Saklıdır. </p>
+                        </div>
+                        <!-- Card images removed as per request -->
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div> <!-- #wrap -->
+
+    <script src="~/e-ticaret template/main_files/html/js/jquery-1.12.4.min.js"></script>
+    <script src="~/e-ticaret template/main_files/html/js/popper.min.js"></script>
+    <script src="~/e-ticaret template/main_files/html/js/bootstrap.min.js"></script>
+    <script src="~/e-ticaret template/main_files/html/js/own-menu.js"></script>
+    <script src="~/e-ticaret template/main_files/html/js/jquery.lighter.js"></script>
+    <script src="~/e-ticaret template/main_files/html/js/jquery.magnific-popup.min.js"></script>
+    <script src="~/e-ticaret template/main_files/html/js/owl.carousel.min.js"></script>
+    <script src="~/e-ticaret template/main_files/html/js/main.js"></script>
+
+    @RenderSection("Scripts", false)
+
+    <!-- Floating WhatsApp Button with Text -->
+    <a href="https://wa.me/905320677702" target="_blank" style="
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background-color: #25d366;
+        color: white;
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        padding: 12px 20px;
+        font-size: 16px;
+        font-weight: bold;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        z-index: 1000;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <i class="fab fa-whatsapp" style="margin-right: 8px; font-size: 24px;"></i>
+        <span>Bize Ulaşın</span>
+    </a>
+
+</body>
+</html>

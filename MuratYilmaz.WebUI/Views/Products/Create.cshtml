@@ -1,0 +1,75 @@
+﻿@model MuratYilmaz.Application.Features.Products.CreateProduct.CreateProductCommand
+
+@{
+    ViewData["Title"] = "Yeni Ürün Ekle";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4>Yeni Ürün Ekle</h4>
+            </div>
+            <div class="card-body">
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+
+                <form asp-action="Create" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">Ürün Adı</label>
+                        <input type="text" class="form-control" name="Name" required />
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Fiyat</label>
+                            <input type="text" class="form-control" name="Price" placeholder="0.00" required />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Cinsiyet</label>
+                            <select class="form-select" name="Gender">
+                                <option value="Kadın">Kadın</option>
+                                <option value="Erkek">Erkek</option>
+                                <option value="Unisex">Unisex</option>
+                                
+                                
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Açıklama</label>
+                        <textarea class="form-control" name="Description" rows="3"></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Kategori</label>
+                            <select class="form-select" name="CategoryId" asp-items="ViewBag.Categories">
+                                <option value="">Seçiniz...</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Ürün Tipi</label>
+                            <select class="form-select" name="ProductTypeId" asp-items="ViewBag.ProductTypes">
+                                <option value="">Seçiniz...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Ürün Resmi</label>
+                        <input type="file" class="form-control" name="imageFile" accept="image/*" />
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success">Kaydet</button>
+                        <a href="/Products/Index" class="btn btn-secondary">İptal</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
